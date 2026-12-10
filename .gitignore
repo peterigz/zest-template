@@ -1,0 +1,13 @@
+build/
+out/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.pdb
+*.ilk
+imgui.ini
+zest_log.txt
+zest_shader_cache/
+.DS_Store
