@@ -93,8 +93,8 @@ jobs:
 
       - name: Build (build.sh default)
         if: runner.os != 'Windows' && matrix.test_script_default
-        run: bash ./build.sh
+        run: ./build.sh
 
       - name: Build (build.sh Vulkan)
         if: runner.os == 'macOS' && matrix.test_script_vulkan
-        run: bash ./build.sh vulkan
+        run: ./build.sh vulkan

@@ -26,10 +26,15 @@ if /i "%~1"=="release" (
     shift
     goto parse_args
 )
-if /i "%~1"=="--help" goto usage
-if /i "%~1"=="-h" goto usage
+if /i "%~1"=="--help" goto help
+if /i "%~1"=="-h" goto help
 echo Unknown option: %~1
 goto usage
+
+:help
+echo Usage: build.bat [vulkan^|d3d12] [release^|debug]
+echo   Default: vulkan release
+exit /b 0
 
 :usage
 echo Usage: build.bat [vulkan^|d3d12] [release^|debug]
@@ -86,11 +91,12 @@ if defined VULKAN_SDK (
 )
 if not defined SDL2_INC if defined SDL2_DIR (
     if exist "%SDL2_DIR%\include\SDL.h" (
-        set "SDL2_INC=%SDL2_DIR%\include"
         if exist "%SDL2_DIR%\lib\x64\SDL2.lib" (
+            set "SDL2_INC=%SDL2_DIR%\include"
             set "SDL2_LIB_DIR=%SDL2_DIR%\lib\x64"
             if exist "%SDL2_DIR%\lib\x64\SDL2.dll" set "SDL2_DLL=%SDL2_DIR%\lib\x64\SDL2.dll"
         ) else if exist "%SDL2_DIR%\lib\SDL2.lib" (
+            set "SDL2_INC=%SDL2_DIR%\include"
             set "SDL2_LIB_DIR=%SDL2_DIR%\lib"
             if exist "%SDL2_DIR%\lib\SDL2.dll" set "SDL2_DLL=%SDL2_DIR%\lib\SDL2.dll"
         )

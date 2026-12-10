@@ -6,10 +6,6 @@
 #include <implementations/impl_imgui.h>
 #include <imgui_impl_sdl2.h>
 
-#ifdef ZEST_ENABLE_METAL
-extern "C" void zest_PrepareMetalValidation(zest_device_init_flags flags);
-#endif
-
 typedef struct app_options_t {
 	zest_bool use_d3d12;
 	zest_bool use_metal;
@@ -151,6 +147,9 @@ void CreateSDLViewport(ImGuiViewport *viewport) {
 	SDL_Window *sdl_window = SDL_GetWindowFromID((Uint32)(uintptr_t)viewport->PlatformHandle);
 	window_handles.window_handle = sdl_window;
 	window_handles.native_handle = viewport->PlatformHandleRaw;
+#ifdef _WIN32
+	window_handles.display = GetModuleHandle(NULL);
+#endif
 	window_handles.width = (int)viewport->Size.x;
 	window_handles.height = (int)viewport->Size.y;
 	window_handles.window_sizes_callback = zest_imgui_GetWindowSizeCallback;
