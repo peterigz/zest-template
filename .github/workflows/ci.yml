@@ -79,7 +79,7 @@ jobs:
         run: cmake -B build-cmake -G "${{ matrix.generator }}"
 
       - name: Build (CMake)
-        run: cmake --build build-cmake --config ${{ matrix.config || 'Release' }} --parallel
+        run: cmake --build build-cmake --config ${{ matrix.config || 'Release' }} --parallel 4
 
       - name: Build (build.bat Vulkan)
         if: runner.os == 'Windows' && matrix.test_script_vulkan
